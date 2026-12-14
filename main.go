@@ -1,185 +1,173 @@
 package main
 
-import (
-	"bufio"
-	"fmt"
-	"os"
-	"strconv"
-	"strings"
-)
-
-func readLine(reader *bufio.Reader) string {
-	text, err := reader.ReadString('\n')
-	if err != nil {
-		return ""
-	}
-	return strings.TrimSpace(text)
-}
-
-func readInt(reader *bufio.Reader) int {
-	for {
-		val, err := strconv.Atoi(readLine(reader))
-		if err == nil {
-			return val
-		}
-		fmt.Print("Error: Masukkan angka bulat yang valid: ")
-	}
-}
-
-func readFloat(reader *bufio.Reader) float64 {
-	for {
-		raw := strings.ReplaceAll(readLine(reader), ",", ".")
-		val, err := strconv.ParseFloat(raw, 64)
-		if err == nil {
-			return val
-		}
-		fmt.Print("Error: Masukkan nominal angka yang valid: ")
-	}
-}
+import "fmt"
 
 func main() {
-	reader := bufio.NewReader(os.Stdin)
-
-	var (
-		namaPemesan, namaRute, namaKelas, inputMember, ulang string
-		kodeRute, kodeKelas, jumlahTiket, totalTiketTerjual  int
-		hargaSatuan, totalBayar, uangBayar, kembalian        float64
-		totalPendapatan                                      float64
-		isMember                                             bool
-	)
+	var namaPemesan, namaRute, namaKelas, input string
+	var kodeRute, kodeKelas, jumlahTiket int
+	var totalTiketTerjual int
+	var hargaSatuan, totalBayar, uangBayar float64
+	var kembalian, totalPendapatan float64
+	var isMember bool
+	var pilihanMember, ulang rune
 
 	totalTiketTerjual = 0
-	totalPendapatan = 0.0
-	ulang = "y"
+	totalPendapatan = 0
+	ulang = 'y'
 
-	for ulang == "y" || ulang == "Y" {
-		fmt.Println("=== SISTEM PEMESANAN TIKET KERETA CEPAT WHOOSH ===")
-		fmt.Println("Rute: 1. Halim - Padalarang | 2. Halim - Tegalluar | 3. Tegalluar - Halim")
-		fmt.Println("Kelas: 1. Premium Economy | 2. Business Class | 3. First Class")
+	// Mengulang transaksi selama pengguna memilih y
+	for ulang == 'y' || ulang == 'Y' {
+		fmt.Println("\n=== SISTEM PEMESANAN TIKET WHOOSH ===")
+		fmt.Print("Masukkan nama pemesan: ")
+		fmt.Scan(&namaPemesan)
 
-		fmt.Print("Masukkan Nama Pemesan: ")
-		namaPemesan = readLine(reader)
-
-		// Validasi Rute
+		// Validasi rute dengan while
 		kodeRute = 0
 		for kodeRute < 1 || kodeRute > 3 {
-			fmt.Print("Pilih Kode Rute (1-3): ")
-			kodeRute = readInt(reader)
+			fmt.Println("\nPilih rute:")
+			fmt.Println("1. Halim - Padalarang")
+			fmt.Println("2. Halim - Tegalluar")
+			fmt.Println("3. Tegalluar - Halim")
+			fmt.Print("Pilihan: ")
+			fmt.Scan(&kodeRute)
+
 			if kodeRute < 1 || kodeRute > 3 {
-				fmt.Println("Error: Kode rute tidak valid. Silakan pilih 1, 2, atau 3.")
+				fmt.Println("Kode rute tidak valid. Pilih angka 1 sampai 3.")
+			} else {
+				fmt.Println("Kode rute valid.")
 			}
 		}
 
-		// Validasi Kelas
-		kodeKelas = 0
-		for kodeKelas < 1 || kodeKelas > 3 {
-			fmt.Print("Pilih Kode Kelas (1-3): ")
-			kodeKelas = readInt(reader)
-			if kodeKelas < 1 || kodeKelas > 3 {
-				fmt.Println("Error: Kode kelas tidak valid. Silakan pilih 1, 2, atau 3.")
+		// Validasi kelas dengan pola repeat-until
+		for {
+			fmt.Println("\nPilih kelas:")
+			fmt.Println("1. First Class")
+			fmt.Println("2. Business Class")
+			fmt.Println("3. Economy")
+			fmt.Print("Pilihan: ")
+			fmt.Scan(&kodeKelas)
+
+			if kodeKelas >= 1 && kodeKelas <= 3 {
+				break
 			}
+			fmt.Println("Kode kelas tidak valid. Pilih angka 1 sampai 3.")
 		}
 
-		// Penentuan Rute dan Harga Dasar
+		// Menentukan rute dan harga dengan nested if
 		if kodeRute == 1 {
 			namaRute = "Halim - Padalarang"
+
 			if kodeKelas == 1 {
-				namaKelas = "Premium Economy"
-				hargaSatuan = 200000.0
-			} else if kodeKelas == 2 {
-				namaKelas = "Business Class"
-				hargaSatuan = 450000.0
-			} else {
 				namaKelas = "First Class"
-				hargaSatuan = 600000.0
-			}
-		} else if kodeRute == 2 {
-			namaRute = "Halim - Tegalluar"
-			if kodeKelas == 1 {
-				namaKelas = "Premium Economy"
-				hargaSatuan = 250000.0
-			} else if kodeKelas == 2 {
-				namaKelas = "Business Class"
-				hargaSatuan = 450000.0
+				hargaSatuan = 600000
 			} else {
-				namaKelas = "First Class"
-				hargaSatuan = 600000.0
+				if kodeKelas == 2 {
+					namaKelas = "Business Class"
+					hargaSatuan = 450000
+				} else {
+					namaKelas = "Economy"
+					hargaSatuan = 250000
+				}
 			}
 		} else {
-			namaRute = "Tegalluar - Halim"
-			if kodeKelas == 1 {
-				namaKelas = "Premium Economy"
-				hargaSatuan = 250000.0
-			} else if kodeKelas == 2 {
-				namaKelas = "Business Class"
-				hargaSatuan = 450000.0
+			if kodeRute == 2 {
+				namaRute = "Halim - Tegalluar"
 			} else {
+				namaRute = "Tegalluar - Halim"
+			}
+
+			if kodeKelas == 1 {
 				namaKelas = "First Class"
-				hargaSatuan = 600000.0
+				hargaSatuan = 600000
+			} else {
+				if kodeKelas == 2 {
+					namaKelas = "Business Class"
+					hargaSatuan = 450000
+				} else {
+					namaKelas = "Economy"
+					hargaSatuan = 250000
+				}
 			}
 		}
 
-		// Validasi Jumlah Tiket
-		jumlahTiket = 0
-		for jumlahTiket < 1 || jumlahTiket > 5 {
-			fmt.Print("Masukkan Jumlah Tiket (Maksimal 5): ")
-			jumlahTiket = readInt(reader)
-			if jumlahTiket < 1 || jumlahTiket > 5 {
-				fmt.Println("Error: Jumlah tiket harus antara 1 sampai 5.")
+		// Validasi jumlah tiket dengan pola repeat-until
+		for {
+			fmt.Print("\nMasukkan jumlah tiket (1 sampai 5): ")
+			fmt.Scan(&jumlahTiket)
+
+			if jumlahTiket >= 1 && jumlahTiket <= 5 {
+				break
+			}
+			fmt.Println("Jumlah tiket harus antara 1 sampai 5.")
+		}
+
+		// Memastikan jawaban member hanya y atau n
+
+		for {
+			fmt.Print("\nApakah memiliki kartu member? (y/n): ")
+			fmt.Scan(&input)
+			pilihanMember = []rune(input)[0]
+
+			if pilihanMember == 'y' || pilihanMember == 'Y' {
+				isMember = true
+				break
+			} else if pilihanMember == 'n' || pilihanMember == 'N' {
+				isMember = false
+				break
+			} else {
+				fmt.Println("\nMasukkan y sebagai Ya atau n sebagai Tidak")
 			}
 		}
 
-		// Cek Status Member
-		fmt.Print("Apakah memiliki kartu member Whoosh? (y/n): ")
-		inputMember = readLine(reader)
-		if inputMember == "y" || inputMember == "Y" {
-			isMember = true
-		} else {
-			isMember = false
-		}
-
-		// Perhitungan Total Bayar
 		totalBayar = hargaSatuan * float64(jumlahTiket)
+
 		if isMember {
 			totalBayar = totalBayar - (totalBayar * 0.10)
-			fmt.Println("Selamat! Anda mendapatkan diskon member 10%.")
+			fmt.Println("Diskon member 10% diberikan.")
+		} else {
+			fmt.Println("Tidak ada diskon member.")
 		}
 
 		fmt.Printf("Total yang harus dibayar: Rp %.2f\n", totalBayar)
 
-		// Validasi Pembayaran
-		uangBayar = 0.0
+		// Validasi pembayaran dengan while
+		uangBayar = 0
 		for uangBayar < totalBayar {
-			fmt.Print("Masukkan nominal uang pembayaran: Rp ")
-			uangBayar = readFloat(reader)
+			fmt.Print("Masukkan nominal pembayaran: Rp ")
+			fmt.Scan(&uangBayar)
+
 			if uangBayar < totalBayar {
-				fmt.Println("Error: Uang pembayaran kurang. Silakan masukkan nominal yang sesuai.")
+				fmt.Println("Uang pembayaran kurang. Silakan masukkan ulang.")
+			} else {
+				fmt.Println("Pembayaran berhasil.")
 			}
 		}
 
 		kembalian = uangBayar - totalBayar
-
-		// Update Akumulator
 		totalTiketTerjual += jumlahTiket
 		totalPendapatan += totalBayar
 
-		// Cetak Struk
-		fmt.Println("=== E-TIKET KERETA CEPAT WHOOSH ===")
-		fmt.Println("Nama Pemesan :", namaPemesan)
-		fmt.Println("Rute         :", namaRute)
-		fmt.Println("Kelas        :", namaKelas)
-		fmt.Println("Jumlah Tiket :", jumlahTiket)
-		fmt.Printf("Total Bayar  : Rp %.2f\n", totalBayar)
-		fmt.Printf("Kembalian    : Rp %.2f\n", kembalian)
-		fmt.Println("===================================")
+		// Mencetak tiket satu per satu dengan for
+		for i := 1; i <= jumlahTiket; i++ {
+			fmt.Println("\n=== E-TIKET WHOOSH ===")
+			fmt.Printf("Tiket ke-%d\n", i)
+			fmt.Println("Nama pemesan:", namaPemesan)
+			fmt.Println("Rute:", namaRute)
+			fmt.Println("Kelas:", namaKelas)
+			fmt.Printf("Harga tiket sebelum diskon: Rp %.2f\n", hargaSatuan)
+			fmt.Println("======================")
+		}
 
-		fmt.Print("Apakah ingin memesan tiket lagi? (y/n): ")
-		ulang = readLine(reader)
+		fmt.Printf("\nTotal pembayaran: Rp %.2f\n", totalBayar)
+		fmt.Printf("Kembalian: Rp %.2f\n", kembalian)
+
+		fmt.Print("\nApakah ingin memesan lagi? (y/n): ")
+		fmt.Scan(&input)
+		ulang = []rune(input)[0]
 	}
 
-	// Rekapitulasi Harian
-	fmt.Println("=== REKAPITULASI PENJUALAN HARI INI ===")
-	fmt.Println("Total Tiket Terjual :", totalTiketTerjual)
-	fmt.Printf("Total Pendapatan    : Rp %.2f\n", totalPendapatan)
+	fmt.Println("\n=== REKAPITULASI PENJUALAN HARI INI ===")
+	fmt.Println("Total tiket terjual:", totalTiketTerjual)
+	fmt.Printf("Total pendapatan: Rp %.2f\n", totalPendapatan)
 	fmt.Println("Terima kasih telah menggunakan layanan Whoosh.")
 }
