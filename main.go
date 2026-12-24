@@ -18,7 +18,7 @@ func main() {
 	// Mengulang transaksi selama pengguna memilih y
 	for ulang == 'y' || ulang == 'Y' {
 		fmt.Println("\n=== SISTEM PEMESANAN TIKET WHOOSH ===")
-		fmt.Print("Masukkan nama pemesan: ")
+		fmt.Print("Masukkan nama pemesan (tanpa spasi): ")
 		fmt.Scan(&namaPemesan)
 
 		// Validasi rute dengan while
@@ -147,27 +147,30 @@ func main() {
 		totalTiketTerjual += jumlahTiket
 		totalPendapatan += totalBayar
 
-		// Mencetak tiket satu per satu dengan for
-		for i := 1; i <= jumlahTiket; i++ {
-			fmt.Println("\n=== E-TIKET WHOOSH ===")
-			fmt.Printf("Tiket ke-%d\n", i)
-			fmt.Println("Nama pemesan:", namaPemesan)
-			fmt.Println("Rute:", namaRute)
-			fmt.Println("Kelas:", namaKelas)
-			fmt.Printf("Harga tiket sebelum diskon: Rp %.2f\n", hargaSatuan)
-			fmt.Println("======================")
-		}
-
-		fmt.Printf("\nTotal pembayaran: Rp %.2f\n", totalBayar)
-		fmt.Printf("Kembalian: Rp %.2f\n", kembalian)
+		// Mencetak tiket
+		fmt.Println("\n========================================")
+		fmt.Println("           E-TIKET WHOOSH")
+		fmt.Println("========================================")
+		fmt.Println("Nama pemesan  :", namaPemesan)
+		fmt.Println("Rute          :", namaRute)
+		fmt.Println("Kelas         :", namaKelas)
+		fmt.Printf("Harga tiket   : Rp %.2f\n", hargaSatuan)
+		fmt.Println("Jumlah tiket  :", jumlahTiket)
+		fmt.Println("----------------------------------------")
+		fmt.Printf("Total bayar   : Rp %.2f\n", totalBayar)
+		fmt.Printf("Kembalian     : Rp %.2f\n", kembalian)
+		fmt.Println("========================================")
 
 		fmt.Print("\nApakah ingin memesan lagi? (y/n): ")
 		fmt.Scan(&input)
 		ulang = []rune(input)[0]
 	}
 
-	fmt.Println("\n=== REKAPITULASI PENJUALAN HARI INI ===")
+	fmt.Println("\n========================================")
+	fmt.Println("    REKAPITULASI PENJUALAN HARI INI")
+	fmt.Println("========================================")
 	fmt.Println("Total tiket terjual:", totalTiketTerjual)
 	fmt.Printf("Total pendapatan: Rp %.2f\n", totalPendapatan)
-	fmt.Println("Terima kasih telah menggunakan layanan Whoosh.")
+	fmt.Println("========================================")
+
 }
