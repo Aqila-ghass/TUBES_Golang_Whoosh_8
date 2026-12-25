@@ -9,7 +9,7 @@ func main() {
 	var hargaSatuan, totalBayar, uangBayar float64
 	var kembalian, totalPendapatan float64
 	var isMember bool
-	var pilihanMember, ulang byte
+	var pilihanMember, ulang rune
 
 	totalTiketTerjual = 0
 	totalPendapatan = 0
@@ -105,12 +105,7 @@ func main() {
 		for {
 			fmt.Print("\nApakah memiliki kartu member? (y/n): ")
 			fmt.Scan(&input)
-
-			if len(input) == 1 {
-				pilihanMember = input[0]
-			} else {
-				pilihanMember = 'z'
-			}
+			pilihanMember = []rune(input)[0]
 
 			if pilihanMember == 'y' || pilihanMember == 'Y' {
 				isMember = true
@@ -119,7 +114,7 @@ func main() {
 				isMember = false
 				break
 			} else {
-				fmt.Println("\nMasukkan y sebagai Ya atau n sebagai Tidak")
+				fmt.Print("\nMasukkan y/Y sebagai Ya dan n/N sebagai Tidak.")
 			}
 		}
 
@@ -165,21 +160,19 @@ func main() {
 		fmt.Printf("Kembalian     : Rp %.2f\n", kembalian)
 		fmt.Println("========================================")
 
-		// Validasi pilihan pesan lagi
 		for {
 			fmt.Print("\nApakah ingin memesan lagi? (y/n): ")
 			fmt.Scan(&input)
-
+			ulang = 0
 			if len(input) == 1 {
-				ulang = input[0]
-			} else {
-				ulang = 'z'
+				ulang = rune(input[0])
 			}
 
 			if ulang == 'y' || ulang == 'Y' || ulang == 'n' || ulang == 'N' {
 				break
+			} else {
+				fmt.Println("Masukkan y/Y sebagai Ya atau n/N sebagai Tidak.")
 			}
-			fmt.Println("Peringatan: Input y untuk iya dan n untuk tidak.")
 		}
 	}
 
@@ -189,4 +182,5 @@ func main() {
 	fmt.Println("Total tiket terjual:", totalTiketTerjual)
 	fmt.Printf("Total pendapatan: Rp %.2f\n", totalPendapatan)
 	fmt.Println("========================================")
+
 }
