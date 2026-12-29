@@ -3,9 +3,8 @@ package main
 import "fmt"
 
 func main() {
-	var namaPemesan, namaRute, namaKelas, input string
-	var kodeRute, kodeKelas, jumlahTiket int
-	var totalTiketTerjual int
+	var namaPemesan, namaRute, namaKelas, input, nominal string
+	var kodeRute, kodeKelas, jumlahTiket, totalTiketTerjual int
 	var hargaSatuan, totalBayar, uangBayar float64
 	var kembalian, totalPendapatan float64
 	var isMember bool
@@ -131,15 +130,33 @@ func main() {
 
 		// Validasi pembayaran dengan while
 		uangBayar = 0
+		
 		for uangBayar < totalBayar {
-			fmt.Print("Masukkan nominal pembayaran: Rp ")
-			fmt.Scan(&uangBayar)
+    		fmt.Print("Masukkan nominal pembayaran: Rp ")
+    		fmt.Scan(&nominal)
 
-			if uangBayar < totalBayar {
-				fmt.Println("Uang pembayaran kurang. Silakan masukkan ulang.")
-			} else {
-				fmt.Println("Pembayaran berhasil.")
-			}
+    		uangBayar = 0
+    		valid := true
+
+    		for _, karakter := range nominal {
+        		if karakter >= '0' && karakter <= '9' {
+            		uangBayar = uangBayar*10 + float64(karakter-'0')
+       		 } else if karakter != '.' && karakter != ',' {
+           		valid = false
+            		break
+        		}
+    		}
+
+    		if !valid || nominal == "" {
+        		fmt.Println("Input tidak valid. Masukkan angka.")
+        		uangBayar = 0
+        		continue
+    		}
+
+    		if uangBayar < totalBayar {
+			fmt.Println("Uang pembayaran kurang. Silakan masukkan ulang.")
+		} else {
+			fmt.Println("Pembayaran berhasil.")
 		}
 
 		kembalian = uangBayar - totalBayar
@@ -183,4 +200,5 @@ func main() {
 	fmt.Printf("Total pendapatan: Rp %.2f\n", totalPendapatan)
 	fmt.Println("========================================")
 
+}
 }
