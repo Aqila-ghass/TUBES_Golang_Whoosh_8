@@ -5,8 +5,7 @@ import "fmt"
 func main() {
 	var namaPemesan, namaRute, namaKelas, input, nominal string
 	var kodeRute, kodeKelas, jumlahTiket, totalTiketTerjual int
-	var hargaSatuan, totalBayar, uangBayar float64
-	var kembalian, totalPendapatan float64
+	var hargaSatuan, totalBayar, uangBayar, kembalian, totalPendapatan float64
 	var isMember bool
 	var pilihanMember, ulang rune
 
@@ -141,7 +140,7 @@ func main() {
     		for _, karakter := range nominal {
         		if karakter >= '0' && karakter <= '9' {
             		uangBayar = uangBayar*10 + float64(karakter-'0')
-       		 } else if karakter != '.' && karakter != ',' {
+       		    } else if karakter != '.' && karakter != ',' {
            		valid = false
             		break
         		}
@@ -155,10 +154,10 @@ func main() {
 
     		if uangBayar < totalBayar {
 			fmt.Println("Uang pembayaran kurang. Silakan masukkan ulang.")
-		} else {
+		    } else {
 			fmt.Println("Pembayaran berhasil.")
+		    }
 		}
-
 		kembalian = uangBayar - totalBayar
 		totalTiketTerjual += jumlahTiket
 		totalPendapatan += totalBayar
@@ -200,5 +199,4 @@ func main() {
 	fmt.Printf("Total pendapatan: Rp %.2f\n", totalPendapatan)
 	fmt.Println("========================================")
 
-}
 }
